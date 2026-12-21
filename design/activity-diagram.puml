@@ -1,0 +1,46 @@
+@startuml
+left to right direction
+actor Admin
+actor "Business Owner" as Owner
+actor Cashier
+rectangle Finora {
+  usecase "Register Account" as UC1
+  usecase "Login" as UC2
+  usecase "Manage Users" as UC3
+  usecase "Ban / Unban Users" as UC4
+  usecase "Suspend Business" as UC5
+  usecase "Create Business" as UC6
+  usecase "Manage Businesses" as UC7
+  usecase "Manage Products" as UC8
+  usecase "Manage Prices" as UC9
+  usecase "Invite Cashiers" as UC10
+  usecase "Manage Expenses" as UC11
+  usecase "View Financial Reports" as UC12
+  usecase "Create Bill" as UC13
+  usecase "Generate Payment QR" as UC14
+  usecase "Record Transaction" as UC15
+  usecase "View Permitted Transactions" as UC16
+}
+Admin --> UC2
+Admin --> UC3
+Admin --> UC4
+Admin --> UC5
+Owner --> UC1
+Owner --> UC2
+Owner --> UC6
+Owner --> UC7
+Owner --> UC8
+Owner --> UC9
+Owner --> UC10
+Owner --> UC11
+Owner --> UC12
+Owner --> UC13
+Owner --> UC14
+Owner --> UC15
+Cashier --> UC2
+Cashier --> UC13
+Cashier --> UC14
+Cashier --> UC15
+Cashier --> UC16
+@enduml
+

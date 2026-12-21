@@ -1,0 +1,24 @@
+@startuml
+actor Cashier
+participant "Finora Interface" as UI
+participant "Authentication Service" as Auth
+participant "Business Service" as Business
+participant "Billing Service" as Billing
+database "Database" as DB
+Cashier -> UI: Select business
+UI -> Auth: Verify login and membership
+Auth -> DB: Check user and business membership
+DB --> Auth: Membership details
+Auth --> UI: Authorization result
+Cashier -> UI: Select products and quantities
+UI -> Billing: Submit bill details
+Billing -> Business: Verify business access
+Business -> DB: Retrieve product prices
+DB --> Business: Product details
+Business --> Billing: Verified product information
+Billing -> Billing: Calculate total amount
+Billing -> DB: Save transaction and items
+DB --> Billing: Transaction saved
+Billing --> UI: Return bill details
+UI --> Cashier: Display generated bill
+@enduml

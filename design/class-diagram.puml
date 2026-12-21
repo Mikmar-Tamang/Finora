@@ -1,0 +1,71 @@
+@startuml
+class User {
+  +userId: String
+  +name: String
+  +email: String
+  +passwordHash: String
+  +accountStatus: String
+  +register()
+  +login()
+}
+class Business {
+  +businessId: String
+  +businessName: String
+  +address: String
+  +status: String
+  +createBusiness()
+  +updateBusiness()
+}
+class BusinessMember {
+  +membershipId: String
+  +role: String
+  +permissions: String
+  +status: String
+  +inviteMember()
+  +updatePermissions()
+}
+class Product {
+  +productId: String
+  +name: String
+  +price: Decimal
+  +quantity: Integer
+  +addProduct()
+  +updateProduct()
+  +deleteProduct()
+}
+class Transaction {
+  +transactionId: String
+  +totalAmount: Decimal
+  +paymentMethod: String
+  +transactionDate: Date
+  +recordTransaction()
+}
+class TransactionItem {
+  +quantity: Integer
+  +unitPrice: Decimal
+  +subtotal: Decimal
+}
+class Expense {
+  +expenseId: String
+  +description: String
+  +amount: Decimal
+  +expenseDate: Date
+  +recordExpense()
+}
+class Admin {
+  +adminId: String
+  +manageUsers()
+  +banUser()
+  +unbanUser()
+  +suspendBusiness()
+}
+User "1" -- "0..*" BusinessMember
+Business "1" -- "1..*" BusinessMember
+Business "1" -- "0..*" Product
+Business "1" -- "0..*" Transaction
+Business "1" -- "0..*" Expense
+Transaction "1" -- "1..*" TransactionItem
+Product "1" -- "0..*" TransactionItem
+Admin ..> User : manages
+Admin ..> Business : manages
+@enduml

@@ -1,0 +1,24 @@
+@startuml
+start
+:Cashier logs in;
+:Select business;
+if (Authorized member?) then (Yes)
+  :Open billing interface;
+  :Select products;
+  :Enter quantities;
+  :Calculate total amount;
+  if (Price adjustment permitted?) then (Yes)
+    :Adjust price if required;
+  else (No)
+    :Use configured product price;
+  endif
+  :Generate bill;
+  :Generate payment QR if required;
+  :Record transaction;
+  :Save transaction details;
+  :Display bill confirmation;
+else (No)
+  :Display access denied message;
+endif
+stop
+@enduml
